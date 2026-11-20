@@ -9,18 +9,22 @@
 <body>
     <header class="bg-white shadow-md">
         <nav class="mx-auto flex items-center justify-between p-4">
-            <div class="logo"><img src="{{ asset('craftymanLogo.svg') }}" alt="Craftyman Logo" class="h-5"></div>
-            <div class="nav-links">
+            <div>
+                <a href="{{ route('home') }}">
+                    <img src="{{ asset('craftymanLogo.svg') }}" alt="Craftyman Logo" class="h-5">
+                </a>
+            </div>
+            <div>
                 <ul class="flex items-center space-x-6">
-                    <li><a href="" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Home</a></li>
-                    <li><a href="" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Design Studio</a></li>
-                    <li><a href="" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Explore Vendors</a></li>
-                    <li><a href="" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Price Comparison</a></li>
-                    <li><a href="" class="text-black hover:text-emerald-600 font-medium hover:font-bold">How it Works</a></li>
+                    <li><a href="{{ route('home') }}" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Home</a></li>
+                    <li><a href="{{ route('design-studio') }}" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Design Studio</a></li>
+                    <li><a href="{{ route('vendors') }}" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Explore Vendors</a></li>
+                    <li><a href="{{ route('price-comparison') }}" class="text-black hover:text-emerald-600 font-medium hover:font-bold">Price Comparison</a></li>
+                    <li><a href="{{ route('home') }}" class="text-black hover:text-emerald-600 font-medium hover:font-bold">How it Works</a></li>
                 </ul>
             </div>
             <div class="justify-self-end">
-                <a href="" class="px-4 py-2 bg-emerald-300 text-white white rounded-lg font-bold border-2 border-white hover:bg-white hover:text-emerald-300 hover:border-1 hover:border-gray-300">Start Designing</a>
+                <a href="{{ route('design-studio') }}" class="px-4 py-2 bg-emerald-300 text-white white rounded-lg font-bold border-2 border-white hover:bg-white hover:text-emerald-300 hover:border-1 hover:border-gray-300">Start Designing</a>
             </div>
         </nav>
     </header>
