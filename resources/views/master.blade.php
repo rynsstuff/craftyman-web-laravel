@@ -28,7 +28,9 @@
             </div>
         </nav>
     </header>
-    @yield('content')
+    <main>
+        @yield('content')
+    </main>
     <footer class="bg-white border-t border-gray-200 py-12">
     <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
