@@ -43,11 +43,11 @@
 
     <section class="bg-surface">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2">
-            <div>
+            <div class="text-center md:text-left">
                 <h1 class="text-5xl font-extrabold text-navy">
                     Customize <span class="text-brand">!</span>
                 </h1>
-                <p class="mt-6 max-w-md text-lg text-gray-600">
+                <p class="mx-auto mt-6 max-w-md text-lg text-gray-600">
                     Design your own custom T-shirt, see it on a mockup and get a price estimate in minutes.
                 </p>
                 <a href="{{ route('design-studio') }}" class="mt-8 inline-block rounded-lg bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark ">
@@ -65,15 +65,15 @@
                         </div>
                     @endforeach
                 </div>
-            </div>
-            <div class="mt-4 grid grid-cols-3 gap-4">
-                @foreach ($featuredProducts as $product )
-                <div class="text-sm">
-                    <p class="text-xs font-semibold uppercase text-brand-dark">{{$product['tag']}}</p>
-                    <p class="font-bold">{{$product['name']}}</p>
-                    <p class="text-gray-600">Rp{{ number_format($product['price'], 2) }}/unit</p>
-                </div>      
-                @endforeach
+                    <div class="mt-4 grid grid-cols-3 gap-4">
+                    @foreach ($featuredProducts as $product )
+                        <div class="text-sm">
+                            <p class="text-xs font-semibold uppercase text-brand-dark">{{$product['tag']}}</p>
+                            <p class="font-bold">{{$product['name']}}</p>
+                            <p class="text-gray-600">Rp{{ number_format($product['price'], 0, ',', '.') }}/unit</p>
+                        </div>      
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
@@ -83,24 +83,48 @@
                 <h2 class="text-3xl font-extrabold text-navy">From Idea to Print in 3 Simple Steps</h2>
                 <p class="mt-4 text-gray-600">Eliminate vendor back-and-forth, opaque setup fees and sizing guesswork.</p>
             </div>
-        </div>
-        <div>
-            @foreach ($steps as $step)
-                <article class="relative rounded-2xl bg-white p-8 shadow-sm">
-                    <span class="absolute right-6 top-4 text-4xl font-extrabold text-surface-alt">{{$step['number']}}</span>
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-icon-tile text-brand-dark">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
-                             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="{{ $step['icon'] }}"/>
-                        </svg>
-                    </div>
-                    <h3 class="mt-5 text-xl font-bold text-navy">{{$step['title']}}</h3>
-                    <p class="mt-2 text-gray-600">{{$step['text']}}</p>
-                </article>
-            @endforeach
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+                @foreach ($steps as $step)
+                    <article class="relative rounded-2xl bg-white p-8 shadow-sm">
+                        <span class="absolute right-6 top-4 text-4xl font-extrabold text-surface-alt">{{$step['number']}}</span>
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-icon-tile text-brand-dark">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="{{ $step['icon'] }}"/>
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-navy">{{$step['title']}}</h3>
+                        <p class="mt-2 text-gray-600">{{$step['text']}}</p>
+                    </article>
+                @endforeach
+            </div>
         </div>
     </section>
-    <section>
-        
+    <section class="bg-surface">
+        <div class="mx-auto max-w-6xl px-6 py-16">
+            <div class="mx-auto max-w-2xl text-center">
+                <h2 class="text-3xl font-extrabold text-navy">Built for precision Apparel Manufacturing</h2>
+                <p class="mt-4 text-gray-600">Whether you are printing 12 shirts for an offsite or 5,000 tour tees, Craftyman keeps the process clear.</p>
+            </div>
+            <div class="mt-12 grid gap-6 md:grid-cols-2">
+                @foreach ($features as $feature)
+                    <article class="rounded-2xl bg-white p-8 shadow-sm">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-icon-tile text-brand-dark">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="{{ $feature['icon'] }}"/>
+                            </svg>
+                        </div>
+                        <h3 class="mt-5 text-xl font-bold text-navy">{{ $feature['title'] }}</h3>
+                        <p class="mt-2 text-gray-600">{{ $feature['text'] }}</p>
+                    </article>
+                @endforeach
+                <article class="rounded-2xl bg-navy p-8 text-white shadow-sm">
+                    <h3 class="text-xl font-bold">Zero Commission</h3>
+                    <p class="mt-2 text-gray-300">Craftyman never takes a cut. You deal with vendors directly, at their own prices.</p>
+                    <a href="{{ route('vendors') }}" class="mt-6 inline-block font-bold text-brand hover:underline">Explore vendors &rarr;</a>
+                </article>
+            </div>
+        </div>
     </section>
 @endsection
