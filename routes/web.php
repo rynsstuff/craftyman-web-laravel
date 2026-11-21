@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\VendorController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -19,9 +20,7 @@ Route::get('/design-preview', function () {
     return view('pages.designpreview');
 })->name('design-preview');
 
-Route::get('/vendors', function () {
-    return view('pages.vendors');
-})->name('vendors');
+Route::get('/vendors', [VendorController::class, 'index'])->name('vendors');
 
 Route::get('/price-comparison', function () {
     return view('pages.price');
