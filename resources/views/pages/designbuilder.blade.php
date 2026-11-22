@@ -1,30 +1,7 @@
 @extends('master')
 @section('title', 'Design Builder')
 @section('content')
-  <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Design Studio — Craftyman</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/design-studio.css') }}">
-</head>
-<body>
-<header class="topbar">
-    <a class="logo" href="/">Craftyman</a>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#" class="active">Design Studio</a>
-        <a href="#">Explore Vendors</a>
-        <a href="#">Price Comparison</a>
-        <a href="#">How it Works</a>
-    </nav>
-    <a class="btn btn-primary" href="#">Start Designing</a>
-</header>
+  
 
 <div class="subbar">
     <div class="crumbs">
@@ -192,20 +169,4 @@
     </aside>
 </main>
 
-<footer class="footer">
-    <p>Craftyman is an independent design &amp; vendor discovery platform. Orders, payments, and printing fulfillment are executed directly with selected vendors.</p>
-    <nav><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Vendor Partnership</a><a href="#">FAQs</a></nav>
-</footer>
-
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-    window.STUDIO = {
-        quantity: {{ $quantity }},
-        draftUrl: @json(route('design.draft')),
-    };
-</script>
-<script src="{{ asset('js/design-studio.js') }}" defer></script>
-</body>
-</html>
 @endsection
