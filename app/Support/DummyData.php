@@ -47,8 +47,8 @@ class DummyData{
                 'reason' => 'Express localized queue with seamless zero-rejection vector auto-separation. 48-hour rush capability',
                 'unit_price' => 204000,
                 'setup' => 'Included',
-                'shipping' => 'Taxes & prep incl.',
-                'turnaround_days' => 5,
+                'shipping' => 'Courier packaging incl.',
+                'turnaround_days' => 3,
             ],
             [
                 'id' => 3,
@@ -64,8 +64,8 @@ class DummyData{
                 'reason' => 'OEKO-TEX certified non-toxic inks with vibrant wash durability on optic white tees. Zero PVC plastisols.',
                 'unit_price' => 234000,
                 'setup' => 'Included',
-                'shipping' => 'Taxes & prep incl.',
-                'turnaround_days' => 5,
+                'shipping' => 'Climate neutral',
+                'turnaround_days' => 7,
             ],
             [
                 'id' => 4,
@@ -81,8 +81,8 @@ class DummyData{
                 'reason' => 'Hand-mixed custom PMS color matching tailored for lifestyle & boutique run club wear. Soft breathable hand-feel.',
                 'unit_price' => 247000,
                 'setup' => 'Included',
-                'shipping' => 'Taxes & prep incl.',
-                'turnaround_days' => 5,
+                'shipping' => 'Boutique finishing',
+                'turnaround_days' => 6,
             ],
         ];
     }
