@@ -1,61 +1,60 @@
 @extends('master')
 @section('title', 'Design Preview')
 @section('content')
-  <?php
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Design Studio — Craftyman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/design-studio.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="/">Craftyman</a>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#" class="active">Design Studio</a>
+        <a href="#">Explore Vendors</a>
+        <a href="#">Price Comparison</a>
+        <a href="#">How it Works</a>
+    </nav>
+    <a class="btn btn-primary" href="#">Start Designing</a>
+</header>
 
-namespace App\Http\Controllers;
+<div class="subbar">
+    <div class="crumbs">
+        <a href="/">Home</a><span>/</span><strong>{{ $project['name'] }}</strong>
+        <em class="pill">Draft {{ $project['version'] }}</em>
+    </div>
+    <div class="steps">
+        <span class="step-label">STEP 1 OF 5</span><strong>Design Studio</strong>
+        <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="actions">
+        <button class="btn btn-soft" id="undo" disabled>Undo</button>
+        <button class="btn btn-soft" id="redo" disabled>Redo</button>
+        <button class="btn btn-soft" data-save>Save Draft</button>
+    </div>
+</div>
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+<main class="studio">
+    {{-- ============ LEFT: GARMENT ============ --}}
+    <aside class="card panel">
+        <div class="card-head"><h2>Garment</h2><span class="tag">215 GSM</span></div>
 
-class DesignStudioController extends Controller
-{
-    public function index()
-    {
-        return view('design-studio', [
-            'project' => ['name' => 'Coastal Run Club 1994', 'version' => 'v1.4'],
-            'styles' => [
-                ['id' => 'classic', 'name' => 'Classic Heavyweight', 'price' => 6.40, 'model' => 'Heavyweight Crew'],
-                ['id' => 'vintage', 'name' => 'Vintage Washed',      'price' => 8.10, 'model' => 'Washed Crew'],
-                ['id' => 'tri',     'name' => 'Tri-Blend Athletic',  'price' => 7.25, 'model' => 'Athletic Crew'],
-                ['id' => 'organic', 'name' => 'Organic Cotton Raw',  'price' => 9.50, 'model' => 'Organic Crew'],
-            ],
-            'colors' => [
-                ['name' => 'Optic White', 'hex' => '#ffffff'],
-                ['name' => 'Midnight',    'hex' => '#1b2540'],
-                ['name' => 'Fog',         'hex' => '#c8d0dc'],
-                ['name' => 'Forest',      'hex' => '#3f4d3a'],
-                ['name' => 'Seafoam',     'hex' => '#5aa58f'],
-                ['name' => 'Sand',        'hex' => '#e3a35a'],
-            ],
-            'methods' => [
-                ['id' => 'DTG',    'adder' => 5.60, 'note' => 'DTG print • full color'],
-                ['id' => 'Screen', 'adder' => 5.05, 'note' => 'Screen print • 2 spot colors'],
-                ['id' => 'DTF',    'adder' => 5.90, 'note' => 'DTF transfer • full color'],
-            ],
-            'fills' => ['#0F1B33', '#5aa58f', '#ffffff', '#c0453a'],
-            'fonts' => ['Syne', 'Inter', 'Playfair Display', 'Space Grotesk'],
-            'quantity' => 25,
-        ]);
-    }
-
-    public function saveDraft(Request $request): JsonResponse
-    {
-        $data = $request->validate([
-            'text'   => 'required|string|max:60',
-            'font'   => 'required|string|max:40',
-            'fill'   => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
-            'size'   => 'required|integer|min:12|max:72',
-            'arch'   => 'required|integer|min:-40|max:40',
-            'style'  => 'required|string',
-            'color'  => 'required|string',
-            'method' => 'required|string',
-        ]);
-
-        // Ganti dengan model/database sesuai kebutuhan (mis. Design::updateOrCreate(...))
-        session(['design_draft' => $data + ['saved_at' => now()->toIso8601String()]]);
-
-        return response()->json(['ok' => true, 'saved_at' => now()->format('H:i:s')]);
-    }
-}
+        <div class="label-row"><span class="label">1. STYLE</span><span class="accent small">{{ count($styles) }} options</span></div>
+        <div class="options" id="styleList">
+            @foreach ($styles as $i => $s)
+                <button class="option {{ $i === 0 ? 'selected' : '' }}" data-style="{{ $s['id'] }}"
+                        data-price="{{ $s['price'] }}" data-model="{{ $s['model'] }}">
+                    <span class="radio"></span><span class="grow">{{ $s['name'] }}</span>
+                    <span class="muted">${{ number_format($s['price'], 2) }}/pc</span>
+                </button>
+            @endforeach
+        </div>
 @endsection
