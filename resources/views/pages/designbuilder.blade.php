@@ -3,19 +3,40 @@
 @section('content')
   
 
-<div class="subbar">
-    <div class="crumbs">
-        <a href="/">Home</a><span>/</span><strong>{{ $project['name'] }}</strong>
-        <em class="pill">Draft {{ $project['version'] }}</em>
-    </div>
-    <div class="steps">
-        <span class="step-label">STEP 1 OF 5</span><strong>Design Studio</strong>
-        <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="actions">
-        <button class="btn btn-soft" id="undo" disabled>Undo</button>
-        <button class="btn btn-soft" id="redo" disabled>Redo</button>
-        <button class="btn btn-soft" data-save>Save Draft</button>
+<div class="border-b border-surface-alt bg-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+            <a href="{{ route('home') }}" class="hover:text-brand-dark">Home</a>
+            <span>/</span>
+            <strong class="text-navy">{{ $project['name'] }}</strong>
+            <span class="rounded-full bg-icon-tile px-2 py-0.5 text-xs font-semibold text-navy">
+                Draft {{ $project['version'] }}
+            </span>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+            <span class="text-xs font-bold uppercase tracking-wide text-brand-dark">Step 1 of 5</span>
+            <strong class="text-navy">Design Studio</strong>
+            <div class="flex gap-1">
+                <span class="block h-1.5 w-8 rounded-full bg-brand"></span>
+                @for ($i = 0; $i < 4; $i++)
+                    <span class="block h-1.5 w-5 rounded-full bg-surface-alt"></span>
+                @endfor
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button id="undo" disabled
+                    class="rounded-lg bg-icon-tile px-5 py-2 text-sm font-semibold text-navy hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-40">
+                Undo
+            </button>
+            <button id="redo" disabled
+                    class="rounded-lg bg-icon-tile px-5 py-2 text-sm font-semibold text-navy hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-40">
+                Redo
+            </button>
+            <button data-save
+                    class="rounded-lg bg-icon-tile px-5 py-2 text-sm font-semibold text-navy hover:bg-surface-alt">
+                Save Draft
+            </button>
+        </div>
     </div>
 </div>
 

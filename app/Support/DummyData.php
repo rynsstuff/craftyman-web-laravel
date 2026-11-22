@@ -3,6 +3,35 @@
 namespace App\Support;
 
 class DummyData{
+    public static function builder(): array
+    {
+        return [
+            'project' => ['name' => 'Coastal Run Club 1994', 'version' => 'v1.4'],
+            'quantity' => self::spec()['quantity'],
+            'styles' => [
+                ['id' => 'classic',  'name' => 'Classic Heavyweight', 'price' => 6.40, 'model' => 'Heavyweight Crew'],
+                ['id' => 'vintage',  'name' => 'Vintage Washed',      'price' => 8.10, 'model' => 'Vintage Crew'],
+                ['id' => 'triblend', 'name' => 'Tri-Blend Athletic',  'price' => 7.25, 'model' => 'Athletic Crew'],
+                ['id' => 'organic',  'name' => 'Organic Cotton Raw',  'price' => 9.50, 'model' => 'Organic Crew'],
+            ],
+            'colors' => [
+                ['hex' => '#ffffff', 'name' => 'Optic White'],
+                ['hex' => '#1e2a47', 'name' => 'Midnight Navy'],
+                ['hex' => '#c3ccd6', 'name' => 'Heather Gray'],
+                ['hex' => '#3f4a3c', 'name' => 'Forest'],
+                ['hex' => '#5aab96', 'name' => 'Teal'],
+                ['hex' => '#e0a458', 'name' => 'Amber'],
+            ],
+            'methods' => [
+                ['id' => 'DTG',    'adder' => 6.00, 'note' => 'Direct-to-garment • full color'],
+                ['id' => 'Screen', 'adder' => 5.05, 'note' => 'Screen print • 2 spot colors'],
+                ['id' => 'DTF',    'adder' => 5.60, 'note' => 'Direct-to-film • full color'],
+            ],
+            'fonts' => ['Syne', 'Inter', 'Playfair Display', 'Space Grotesk'],
+            'fills' => ['#0F1B33', '#5aab96', '#ffffff', '#c0453a'],
+        ];
+    }
+
     public static function spec(): array{
         return [
             'name' => 'Coaster Run Club 1994',
