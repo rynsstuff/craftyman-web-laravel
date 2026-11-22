@@ -8,7 +8,7 @@
     style: 'classic', color: '#ffffff', colorName: 'Optic White', method: 'Screen',
     text: 'COASTAL RUN CLUB', font: 'Syne', fill: '#0F1B33', size: 42, arch: 14, emblem: true,
   };
-  const ui = { zoom: 100, view: 'front', grid: false, textVisible: true, shownPrice: 11.45 };
+  const ui = { zoom: 100, view: 'front', grid: false, textVisible: true, shownPrice: 183200 };
   const SNAP = ['style', 'color', 'colorName', 'method', 'text', 'font', 'fill', 'size', 'arch', 'emblem'];
   const past = [], future = [];
   let current = JSON.stringify(pick(state));
@@ -16,7 +16,7 @@
   function pick(o) { return Object.fromEntries(SNAP.map(k => [k, o[k]])); }
 
   /* ---------- helpers ---------- */
-  const money = n => '$' + n.toFixed(2);
+  const money = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
   const styleBtn  = () => $(`[data-style="${state.style}"]`);
   const methodBtn = () => $(`[data-method="${state.method}"]`);
   const total = () => parseFloat(styleBtn().dataset.price) + parseFloat(methodBtn().dataset.adder);
@@ -48,6 +48,8 @@
       if (p < 1) requestAnimationFrame(tick); else ui.shownPrice = to;
     })(t0);
   }
+
+  
 
   /* ---------- render ---------- */
   function render() {
@@ -116,13 +118,32 @@
   });
 
   const dz = $('#dropzone'), fi = $('#fileInput');
-  function takeFile(f) {
-    if (!f) return;
-    if (!/\.(svg|png)$/i.test(f.name)) return toast('Use an SVG or PNG file.');
-    $('#fileName').textContent = f.name; $('#layerFile').textContent = f.name;
-    state.emblem = true; commit(); render();
-    toast(`${f.name} added`);
-  }
+  let artUrl = null;
+
+function showArtwork(f) {
+  if (artUrl) URL.revokeObjectURL(artUrl);
+  artUrl = URL.createObjectURL(f);
+  $('#artImage').setAttribute('href', artUrl);
+  $('#artImage').classList.remove('hidden');
+  $('#emblem').classList.add('hidden');
+}
+function clearArtwork() {
+  if (artUrl) URL.revokeObjectURL(artUrl);
+  artUrl = null;
+  $('#artImage').classList.add('hidden');
+  $('#artImage').removeAttribute('href');
+  $('#emblem').classList.remove('hidden');
+}
+
+function takeFile(f) {
+  if (!f) return;
+  if (!/\.(svg|png)$/i.test(f.name)) return toast('Use an SVG or PNG file.');
+  showArtwork(f);
+  $('#fileName').textContent = f.name; $('#layerFile').textContent = f.name;
+  state.emblem = true; commit(); render();
+  fi.value = '';
+  toast(`${f.name} added`);
+}
   fi.addEventListener('change', () => takeFile(fi.files[0]));
   ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
@@ -217,8 +238,31 @@
   /* ---------- live vendor count ---------- */
   setInterval(() => { $('#vendors').textContent = 22 + Math.floor(Math.random() * 5); }, 4000);
 
+    /* ---------- load saved draft ---------- */
+  function loadDraft() {
+    const d = window.STUDIO?.draft;
+    if (!d) return;
+
+    // 'color' disimpan sebagai nama warna, jadi cari swatch-nya untuk mendapat hex
+    const sw = $$('#baseColors .swatch').find(b => b.dataset.name === d.color);
+    if (sw) { state.color = sw.dataset.hex; state.colorName = sw.dataset.name; }
+    if ($(`[data-style="${d.style}"]`)) state.style = d.style;
+    if ($(`[data-method="${d.method}"]`)) state.method = d.method;
+
+    state.text = d.text ?? '';
+    state.font = d.font;
+    state.fill = d.fill.toUpperCase();
+    state.size = +d.size;
+    state.arch = +d.arch;
+
+    current = JSON.stringify(pick(state));   // jadikan ini titik awal undo/redo
+    ui.shownPrice = total();                 // supaya harga tidak beranimasi dari 11.45
+    toast('Draft restored');
+  }
+
   /* ---------- init ---------- */
   window.addEventListener('resize', () => { moveThumb($('#methods')); moveThumb($('#viewTabs')); });
+  loadDraft();
   document.fonts.ready.then(() => { moveThumb($('#viewTabs')); render(); });
   render(); moveThumb($('#viewTabs'));
 })();

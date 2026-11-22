@@ -15,6 +15,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::redirect('/home', '/');
 
 Route::get('/design-studio', [DesignBuilderController::class, 'index'])->name('design-studio');
+Route::post('/design-studio/draft', [DesignBuilderController::class, 'saveDraft'])->name('design.draft');
 
 Route::get('/design-preview', function () {
     return view('pages.designpreview');

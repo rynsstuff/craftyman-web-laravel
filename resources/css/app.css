@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+@custom-variant selected (&.selected);
+@custom-variant is-active (&.active);
+@custom-variant gone (&.gone);
+@custom-variant dragging (&.over);
+@custom-variant is-on (&.on);
+@custom-variant is-shown (&.show);
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
@@ -13,4 +20,5 @@
     --color-surface-alt: #dde5ec;
     --color-icon-tile: #d6e6ec;
     --color-navy: #0b1f36;
+    --color-page: #f4f6fa;
 }
