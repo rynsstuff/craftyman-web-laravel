@@ -97,14 +97,14 @@
                         <div>
                             <p class="text-xs text-gray-500">Estimated Unit Price</p>
                             <p class="text-3xl font-extrabold text-navy">
-                                Rp {{ number_format($vendor['batch_total'], 0, ',', '.') }}
+                                Rp {{ number_format($vendor['unit_price'], 0, ',', '.') }}
                                 <span class="text-sm font-normal text-gray-500">/ unit</span>
                             </p>
                         </div>
                         <div class="text-right">
                             <p class="text-xs text-gray-500">Estimated Batch Total</p>
                             <p class="text-2xl font-extrabold text-brand-dark">
-                                Rp {{ number_format($vendor['unit_price'] * $spec['quantity'], 0, ',', '.') }}
+                                Rp {{ number_format($vendor['batch_total'], 0, ',', '.') }}
                             </p>
                         </div>
                     </div>
