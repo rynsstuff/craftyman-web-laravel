@@ -112,7 +112,7 @@
                         <button type="button" class="rounded-lg bg-icon-tile px-4 py-3 text-sm font-semibold text-navy hover:bg-surface-alt">
                             Quick Quote Sheet
                         </button>
-                        <a href="{{ route('vendor-details') }}"
+                        <a href="{{ route('vendor-details', $vendor['id']) }}"
                            class="rounded-lg bg-navy px-4 py-3 text-center text-sm font-semibold text-white hover:opacity-90">
                             View Vendor Details &rarr;
                         </a>

@@ -148,7 +148,7 @@
                                             Select Vendor
                                         </button>
                                     @else
-                                        <a href="{{ route('vendor-details') }}"
+                                        <a href="{{ route('vendor-details', $vendor['id']) }}"
                                            class="block rounded-lg bg-icon-tile px-4 py-3 text-center font-semibold text-navy hover:bg-surface-alt">
                                             View Details
                                         </a>

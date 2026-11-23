@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PriceComparisonController;
 use App\Http\Controllers\VendorController;
+use App\Http\Controllers\VendorDetailController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -24,6 +25,6 @@ Route::get('/vendors', [VendorController::class, 'index'])->name('vendors');
 
 Route::get('/price-comparison', [PriceComparisonController::class, 'index'])->name('price-comparison');
 
-Route::get('/vendor-details', function () {
-    return view('pages.vendordetails');
-})->name('vendor-details');
+Route::get('/vendors/{id}', [VendorDetailController::class, 'show'])
+    ->whereNumber('id')
+    ->name('vendor-details');
