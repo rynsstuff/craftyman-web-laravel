@@ -2,18 +2,13 @@
 @section('title', 'Vendor Details')
 @section('content')
 <div class="mx-auto max-w-7xl px-6 py-12">
-        {{-- Header --}}
         <p class="text-xs font-bold uppercase tracking-wide text-brand-dark">
             Step 5 of 5 <span class="mx-1 text-gray-400">•</span>
             <span class="font-medium normal-case text-gray-500">Production Handoff</span>
         </p>
         <h1 class="mt-4 text-3xl font-extrabold text-navy md:text-4xl">Vendor Profile &amp; Direct Order Handoff</h1>
-
         <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
-            {{-- ===== KIRI ===== --}}
             <div class="space-y-8">
-
-                {{-- Kartu profil --}}
                 <section class="rounded-3xl bg-surface-alt p-6 shadow-md">
                     <div class="flex flex-wrap items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
@@ -27,7 +22,6 @@
                                 <p class="mt-1 max-w-sm text-sm text-gray-600">{{ $vendor['tagline'] }}</p>
                             </div>
                         </div>
-
                         <div class="rounded-xl bg-icon-tile px-4 py-3 text-sm">
                             <p class="flex items-center gap-2">
                                 <span class="grid size-6 place-items-center rounded-full bg-orange-500 text-xs text-white">★</span>
@@ -43,8 +37,6 @@
                     <p class="mt-6 rounded-2xl bg-icon-tile p-4 text-sm leading-7 text-navy">
                         {{ $vendor['description'] }}
                     </p>
-                </section>
-                                {{-- Facilities --}}
                 @php
                     $stats = [
                         ['label' => 'Daily Throughput',    'value' => $vendor['throughput'], 'note' => null,
@@ -56,9 +48,7 @@
                 <section class="rounded-3xl bg-surface-alt p-6 shadow-md">
                     <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Production Specs</p>
                     <h2 class="mt-1 text-xl font-bold text-navy">Facilities &amp; Manufacturing Capabilities</h2>
-
                     <div class="mt-6 grid gap-4 md:grid-cols-2">
-                        {{-- Dua kartu daftar --}}
                         <div class="rounded-2xl bg-icon-tile p-5">
                             <h3 class="font-bold text-navy">Printing Methods Offered</h3>
                             <ul class="mt-4 space-y-2 text-sm text-gray-600">
@@ -69,7 +59,6 @@
                                 @endforeach
                             </ul>
                         </div>
-
                         <div class="rounded-2xl bg-icon-tile p-5">
                             <h3 class="font-bold text-navy">Fabric Compatibilities</h3>
                             <ul class="mt-4 space-y-2 text-sm font-semibold text-navy">
@@ -79,8 +68,6 @@
                             </ul>
                             <p class="mt-4 text-xs text-gray-500">{{ $vendor['fabric_note'] }}</p>
                         </div>
-
-                        {{-- Dua kartu statistik --}}
                         @foreach ($stats as $stat)
                             <div class="flex items-center justify-between gap-4 rounded-2xl bg-icon-tile p-5">
                                 <div>
@@ -99,7 +86,6 @@
                         @endforeach
                     </div>
                 </section>
-                                {{-- Gallery --}}
                 <section class="rounded-3xl bg-surface-alt p-6 shadow-md">
                     <div class="flex flex-wrap items-end justify-between gap-2">
                         <div>
@@ -114,7 +100,6 @@
                     <div class="mt-6 grid gap-4 md:grid-cols-3">
                         @foreach ($vendor['gallery'] as $review)
                             <article class="rounded-2xl bg-icon-tile p-4">
-                                {{-- Placeholder foto; ganti dengan <img> kalau aset sudah ada --}}
                                 <div class="grid aspect-[4/3] place-items-center rounded-xl bg-surface text-gray-400">
                                     <svg class="size-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zM3 16l5-5 4 4 3-3 6 6"/>
@@ -129,8 +114,6 @@
                         @endforeach
                     </div>
                 </section>
-
-                {{-- Kontak --}}
                 <section class="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-surface-alt p-6 shadow-md">
                     <div class="min-w-0 space-y-3 text-sm">
                         <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Direct Facility Inquiries</p>
@@ -151,14 +134,10 @@
                     </a>
                 </section>
             </div>
-
-            {{-- ===== KANAN ===== --}}
             <aside class="space-y-6">
-                                <div class="rounded-3xl bg-surface-alt p-6 shadow-md">
+                <div class="rounded-3xl bg-surface-alt p-6 shadow-md">
                     <p class="text-sm text-gray-500">Production Package</p>
                     <h2 class="text-xl font-bold text-navy">Design Spec Handoff</h2>
-
-                    {{-- Ringkasan desain --}}
                     <div class="mt-5 flex items-center gap-3 rounded-2xl bg-icon-tile p-3">
                         <div class="grid size-14 shrink-0 place-items-center rounded-lg bg-white text-navy">
                             <svg class="size-8" viewBox="0 0 100 100" aria-hidden="true">
@@ -171,8 +150,6 @@
                             <p class="text-xs font-bold text-navy">SKU: {{ $spec['code'] }}</p>
                         </div>
                     </div>
-
-                    {{-- Checklist --}}
                     <h3 class="mt-6 font-semibold text-navy">Validated Assets Checklist</h3>
                     <ul class="mt-3 space-y-3 text-sm text-gray-600">
                         @foreach ([
@@ -186,8 +163,6 @@
                             </li>
                         @endforeach
                     </ul>
-
-                    {{-- Harga --}}
                     <div class="mt-6 rounded-2xl bg-icon-tile p-4 text-sm">
                         <div class="flex items-center justify-between">
                             <span class="text-gray-600">Unit Price</span>
@@ -213,8 +188,6 @@
                             </span>
                         </div>
                     </div>
-
-                    {{-- Aksi --}}
                     <a href="{{ $vendor['website'] }}" target="_blank" rel="noopener"
                        class="mt-6 block rounded-lg bg-brand-dark px-5 py-3 text-center text-sm font-bold text-white shadow hover:bg-brand">
                         Visit Vendor Website to Order &rarr;
@@ -224,8 +197,6 @@
                         Copy Design Spec &amp; Handoff Link
                     </button>
                 </div>
-
-                {{-- Zero commission --}}
                 <div class="rounded-3xl bg-surface-alt p-6 shadow-md">
                     <h3 class="font-bold text-navy">Zero Commission Handoff</h3>
                     <p class="mt-2 text-xs leading-6 text-gray-600">
