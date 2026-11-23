@@ -118,32 +118,51 @@
   });
 
   const dz = $('#dropzone'), fi = $('#fileInput');
-  let artUrl = null;
 
-function showArtwork(f) {
-  if (artUrl) URL.revokeObjectURL(artUrl);
-  artUrl = URL.createObjectURL(f);
-  $('#artImage').setAttribute('href', artUrl);
-  $('#artImage').classList.remove('hidden');
-  $('#emblem').classList.add('hidden');
-}
-function clearArtwork() {
-  if (artUrl) URL.revokeObjectURL(artUrl);
-  artUrl = null;
-  $('#artImage').classList.add('hidden');
-  $('#artImage').removeAttribute('href');
-  $('#emblem').classList.remove('hidden');
-}
+  /* ---------- artwork: disimpan di localStorage ---------- */
+  const ART_KEY = 'craftyman_artwork';
+  const MAX_ART_BYTES = 1.5 * 1024 * 1024;   // base64 menambah ±33%, jadi dibatasi
 
-function takeFile(f) {
-  if (!f) return;
-  if (!/\.(svg|png)$/i.test(f.name)) return toast('Use an SVG or PNG file.');
-  showArtwork(f);
-  $('#fileName').textContent = f.name; $('#layerFile').textContent = f.name;
-  state.emblem = true; commit(); render();
-  fi.value = '';
-  toast(`${f.name} added`);
-}
+  // Semua akses localStorage dibungkus try/catch: bisa gagal kalau penuh atau diblokir browser.
+  function storeArtwork(name, dataUrl) {
+    try { localStorage.setItem(ART_KEY, JSON.stringify({ name, dataUrl })); return true; }
+    catch { return false; }
+  }
+  function readArtwork() {
+    try { return JSON.parse(localStorage.getItem(ART_KEY)); } catch { return null; }
+  }
+  function forgetArtwork() {
+    try { localStorage.removeItem(ART_KEY); } catch {}
+  }
+
+  function showArtwork(src) {
+    $('#artImage').setAttribute('href', src);
+    $('#artImage').classList.remove('hidden');
+    $('#emblem').classList.add('hidden');
+  }
+  function clearArtwork() {
+    $('#artImage').classList.add('hidden');
+    $('#artImage').removeAttribute('href');
+    $('#emblem').classList.remove('hidden');
+    forgetArtwork();
+  }
+
+  function takeFile(f) {
+    if (!f) return;
+    if (!/\.(svg|png)$/i.test(f.name)) return toast('Use an SVG or PNG file.');
+    if (f.size > MAX_ART_BYTES) return toast('File too large (max 1.5 MB).');
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      showArtwork(reader.result);
+      const saved = storeArtwork(f.name, reader.result);
+      $('#fileName').textContent = f.name; $('#layerFile').textContent = f.name;
+      state.emblem = true; commit(); render();
+      toast(saved ? `${f.name} added` : `${f.name} added (could not be saved)`);
+    };
+    reader.readAsDataURL(f);
+    fi.value = '';
+  }
   fi.addEventListener('change', () => takeFile(fi.files[0]));
   ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
@@ -260,9 +279,17 @@ function takeFile(f) {
     toast('Draft restored');
   }
 
+    function loadArtwork() {
+    const a = readArtwork();
+    if (!a || !a.dataUrl) return;
+    showArtwork(a.dataUrl);
+    $('#fileName').textContent = a.name; $('#layerFile').textContent = a.name;
+  }
+
   /* ---------- init ---------- */
   window.addEventListener('resize', () => { moveThumb($('#methods')); moveThumb($('#viewTabs')); });
   loadDraft();
+  loadArtwork();
   document.fonts.ready.then(() => { moveThumb($('#viewTabs')); render(); });
   render(); moveThumb($('#viewTabs'));
   $('#previewBtn').addEventListener('click', async () => {
