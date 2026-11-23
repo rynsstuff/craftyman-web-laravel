@@ -70,10 +70,10 @@
             </div>
             <div class="md:justify-self-end">
                 <ul class="flex flex-wrap gap-6 text-sm font-medium text-gray-800">
-                    <li><a href="" class="hover:text-emerald-600 hover:font-bold">Terms</a></li>
-                    <li><a href="" class="hover:text-emerald-600 hover:font-bold">Privacy</a></li>
-                    <li><a href="" class="hover:text-emerald-600 hover:font-bold">Vendor Partnership</a></li>
-                    <li><a href="" class="hover:text-emerald-600 hover:font-bold">FAQ</a></li>
+                    <li><a href="#" class="hover:text-emerald-600 hover:font-bold">Terms</a></li>
+                    <li><a href="#" class="hover:text-emerald-600 hover:font-bold">Privacy</a></li>
+                    <li><a href="#" class="hover:text-emerald-600 hover:font-bold">Vendor Partnership</a></li>
+                    <li><a href="#" class="hover:text-emerald-600 hover:font-bold">FAQ</a></li>
                 </ul>
             </div>
         </div>
