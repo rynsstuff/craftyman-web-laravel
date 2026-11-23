@@ -183,7 +183,7 @@
                         <div class="mt-3 flex items-end justify-between border-t border-gray-300 pt-3">
                             <span class="font-bold text-navy">Estimated Order Total</span>
                             <span class="text-right">
-                                <span class="block text-xl font-extrabold text-navy">Rp {{ number_format($vendor['batch_total'], 0, ',', '.') }}</span>
+                                <span class="block whitespace-nowrap text-xl font-extrabold text-navy">Rp {{ number_format($vendor['batch_total'], 0, ',', '.') }}</span>
                                 <span class="block text-xs text-gray-500">Excl. local shipping + tax</span>
                             </span>
                         </div>

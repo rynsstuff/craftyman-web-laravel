@@ -25,4 +25,13 @@ class DesignDraft{
             'arch'   => (int) ($draft['arch'] ?? 14),
         ];
     }
+
+    public function spec(): array{
+        $design = $this->current();
+
+        return array_merge(DummyData::spec(), [
+            'color' => $design['color']['name'],
+            'print' => $design['method'],
+        ]);
+    }
 }

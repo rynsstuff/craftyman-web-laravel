@@ -144,9 +144,11 @@
                             @foreach ($vendors as $vendor)
                                 <td class="px-5 py-5 {{ $col($vendor) }}">
                                     @if ($vendor['id'] === $cheapest['id'])
+                                    <a href="{{ route('vendor-details', $vendor['id']) }}">
                                         <button type="button" class="w-full rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark">
                                             Select Vendor
                                         </button>
+                                    </a>
                                     @else
                                         <a href="{{ route('vendor-details', $vendor['id']) }}"
                                            class="block rounded-lg bg-icon-tile px-4 py-3 text-center font-semibold text-navy hover:bg-surface-alt">

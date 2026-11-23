@@ -34,7 +34,7 @@ class DummyData{
 
     public static function spec(): array{
         return [
-            'name' => 'Coaster Run Club 1994',
+            'name' => 'Coastal Run Club 1994',
             'code' => 'ART-09412',
             'color' => 'Optic White',
             'quantity' => 25,
