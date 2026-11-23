@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DesignBuilderController;
+use App\Http\Controllers\DesignPreviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PriceComparisonController;
@@ -17,9 +18,7 @@ Route::redirect('/home', '/');
 Route::get('/design-studio', [DesignBuilderController::class, 'index'])->name('design-studio');
 Route::post('/design-studio/draft', [DesignBuilderController::class, 'saveDraft'])->name('design.draft');
 
-Route::get('/design-preview', function () {
-    return view('pages.designpreview');
-})->name('design-preview');
+Route::get('/design-preview', [DesignPreviewController::class, 'index'])->name('design-preview');
 
 Route::get('/vendors', [VendorController::class, 'index'])->name('vendors');
 

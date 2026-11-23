@@ -148,7 +148,7 @@ function takeFile(f) {
   ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
   dz.addEventListener('drop', e => takeFile(e.dataTransfer.files[0]));
-  $('#fileRemove').addEventListener('click', () => { state.emblem = false; commit(); });
+  $('#fileRemove').addEventListener('click', () => { clearArtwork(); state.emblem = false; commit(); });
 
   /* ---------- right panel ---------- */
   let typingTimer;
@@ -230,10 +230,10 @@ function takeFile(f) {
       });
       if (!res.ok) throw new Error();
       const j = await res.json(); toast('Draft saved at ' + j.saved_at);
-    } catch { toast("Couldn't save the draft. Try again."); }
+      return true;
+    } catch { toast("Couldn't save the draft. Try again."); return false; }
   }
   $$('[data-save]').forEach(b => b.addEventListener('click', saveDraft));
-  $('#previewBtn').addEventListener('click', () => toast('Opening Step 2: 3D mockup & placement check'));
 
   /* ---------- live vendor count ---------- */
   setInterval(() => { $('#vendors').textContent = 22 + Math.floor(Math.random() * 5); }, 4000);
@@ -265,4 +265,7 @@ function takeFile(f) {
   loadDraft();
   document.fonts.ready.then(() => { moveThumb($('#viewTabs')); render(); });
   render(); moveThumb($('#viewTabs'));
+  $('#previewBtn').addEventListener('click', async () => {
+    if (await saveDraft()) window.location.href = window.STUDIO.previewUrl;
+  });
 })();

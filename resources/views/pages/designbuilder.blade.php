@@ -279,6 +279,7 @@
                 quantity: @json($quantity),
                 draftUrl: @json(route('design.draft')),
                 draft: @json($draft),
+                previewUrl: @json(route('design-preview')),
             };
         </script>
         @vite('resources/js/design-studio.js')
