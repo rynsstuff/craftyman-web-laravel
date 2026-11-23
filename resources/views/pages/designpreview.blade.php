@@ -39,7 +39,8 @@
                         <path class="stroke-slate-300" style="fill: {{ $design['color']['hex'] }}" filter="url(#drop)"
                               d="M150 28 Q200 62 250 28 L332 62 L372 150 L316 172 L306 150 L306 372 L94 372 L94 150 L84 172 L28 150 L68 62 Z"/>
                         <path class="fill-slate-200" d="M150 28 Q200 66 250 28 Q200 12 150 28Z"/>
-                        <path d="M168 130 q8 -9 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5aa58f" stroke-width="3.2" stroke-linecap="round"/>
+                        <path id="emblem" d="M168 130 q8 -9 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5aa58f" stroke-width="3.2" stroke-linecap="round"/>
+                        <image id="artImage" class="hidden" x="140" y="110" width="120" height="42" preserveAspectRatio="xMidYMid meet"/>
                         <text class="font-bold" text-anchor="middle" style="{{ $textStyle }}"><textPath href="#arc1" startOffset="50%">{{ $line1 }}</textPath></text>
                         <text class="font-bold" text-anchor="middle" style="{{ $textStyle }}"><textPath href="#arc2" startOffset="50%">{{ $line2 }}</textPath></text>
                         <text x="200" y="226" text-anchor="middle" class="fill-slate-500 text-[10px] tracking-[0.3em]">EST. 1994</text>
@@ -130,4 +131,18 @@
             </div>
         </div>
     </div>
+@push('scripts')
+    <script>
+        (() => {
+            let art = null;
+            try { art = JSON.parse(localStorage.getItem('craftyman_artwork')); } catch {}
+            if (!art || !art.dataUrl) return;
+
+            const img = document.getElementById('artImage');
+            img.setAttribute('href', art.dataUrl);
+            img.classList.remove('hidden');
+            document.getElementById('emblem').classList.add('hidden');
+        })();
+    </script>
+@endpush
 @endsection
