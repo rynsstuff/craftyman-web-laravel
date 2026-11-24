@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\DummyData;
+use Illuminate\Support\Str;
 
 class DesignDraft{
     public function current(): array{
@@ -23,13 +24,17 @@ class DesignDraft{
             'fill' => preg_match('/^#[0-9a-fA-F]{6}$/', $draft['fill'] ?? '') ? strtoupper($draft['fill']) : '#0F1B33',
             'size'   => (int) ($draft['size'] ?? 42),
             'arch'   => (int) ($draft['arch'] ?? 14),
+            'name' => trim($draft['name'] ?? ''),
         ];
     }
 
     public function spec(): array{
         $design = $this->current();
+        $base = DummyData::spec();
 
-        return array_merge(DummyData::spec(), [
+        return array_merge($base, [
+            // Nama dari kolom Design Name; kosong -> nama bawaan
+            'name'  => $design['name'] !== '' ? $design['name'] : $base['name'],
             'color' => $design['color']['name'],
             'print' => $design['method'],
         ]);

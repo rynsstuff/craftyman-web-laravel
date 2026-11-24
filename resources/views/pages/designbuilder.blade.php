@@ -6,7 +6,7 @@
             <div class="flex items-center gap-2 text-sm text-gray-500">
                 <a href="{{ route('home') }}" class="hover:text-brand-dark">Home</a>
                 <span>/</span>
-                <strong class="text-navy">{{ $project['name'] }}</strong>
+                <strong id="projectName" class="text-navy">{{ $project['name'] }}</strong>
                 <span class="rounded-full bg-icon-tile px-2 py-0.5 text-xs font-semibold text-navy">
                     Draft {{ $project['version'] }}
                 </span>
@@ -43,6 +43,9 @@
             <h2 class="text-2xl font-extrabold text-navy">Garment</h2>
             <span class="rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand-dark">215 GSM</span>
         </div>
+                <div class="mt-6 text-xs font-bold uppercase tracking-wide text-gray-500">Design Name</div>
+        <input id="designName" maxlength="40" placeholder="{{ $project['name'] }}"
+               class="mt-2 w-full rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-navy outline-none focus:ring-2 focus:ring-brand">
         <div class="mt-6 flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wide text-gray-500">1. Style</span>
             <span class="text-xs font-semibold text-brand-dark">{{ count($styles) }} options</span>
@@ -186,10 +189,9 @@
                 <h2 class="text-2xl font-extrabold text-navy">Text &amp; Style</h2>
                 <span class="rounded-full bg-icon-tile px-3 py-1 text-xs font-bold uppercase text-navy">Layer 1</span>
             </div>
-
             <div class="mt-6 text-xs font-bold uppercase tracking-wide text-gray-500">Text String</div>
-            <input id="textInput" value="COASTAL RUN CLUB" maxlength="40"
-                   class="mt-2 w-full rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-navy outline-none focus:ring-2 focus:ring-brand">
+                <input id="textInput" value="COASTAL RUN CLUB" maxlength="40"
+                    class="mt-2 w-full rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-navy outline-none focus:ring-2 focus:ring-brand">
 
             <div class="mt-5 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Font Family</span>
@@ -201,7 +203,6 @@
                     <option>{{ $f }}</option>
                 @endforeach
             </select>
-
             <div class="mt-5 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Fill Tone</span>
                 <span id="fillHex" class="text-xs font-semibold text-brand-dark">#0F1B33</span>
@@ -212,13 +213,11 @@
                             class="fill size-9 rounded-full border border-gray-300 bg-(--c) ring-brand ring-offset-2 selected:ring-2 {{ $i === 0 ? 'selected' : '' }}"></button>
                 @endforeach
             </div>
-
             <div class="mt-5 flex items-center justify-between text-sm">
                 <span class="text-navy">Size</span>
                 <span id="sizeVal" class="font-semibold text-brand-dark">42 pt</span>
             </div>
             <input type="range" id="sizeRange" min="16" max="72" value="42" class="mt-2 w-full accent-brand">
-
             <div class="mt-4 flex items-center justify-between text-sm">
                 <span class="text-navy">Arch / Curvature</span>
                 <span id="archVal" class="font-semibold text-brand-dark">14°</span>

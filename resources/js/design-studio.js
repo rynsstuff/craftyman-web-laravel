@@ -7,9 +7,10 @@
   const state = {
     style: 'classic', color: '#ffffff', colorName: 'Optic White', method: 'Screen',
     text: 'COASTAL RUN CLUB', font: 'Syne', fill: '#0F1B33', size: 42, arch: 14, emblem: true,
+    name: '',
   };
   const ui = { zoom: 100, view: 'front', grid: false, textVisible: true, shownPrice: 183200 };
-  const SNAP = ['style', 'color', 'colorName', 'method', 'text', 'font', 'fill', 'size', 'arch', 'emblem'];
+  const SNAP = ['style', 'color', 'colorName', 'method', 'text', 'font', 'fill', 'size', 'arch', 'emblem', 'name'];
   const past = [], future = [];
   let current = JSON.stringify(pick(state));
 
@@ -17,6 +18,8 @@
 
   /* ---------- helpers ---------- */
   const money = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+  const projectNameEl = $('#projectName');
+  const defaultProjectName = projectNameEl.textContent.trim();
   const styleBtn  = () => $(`[data-style="${state.style}"]`);
   const methodBtn = () => $(`[data-method="${state.method}"]`);
   const total = () => parseFloat(styleBtn().dataset.price) + parseFloat(methodBtn().dataset.adder);
@@ -65,6 +68,7 @@
     $('#colorName').textContent = state.colorName;
     $('#activeModel').textContent = `${styleBtn().dataset.model} • ${state.colorName}`;
     $('#methodNote').textContent = methodBtn().dataset.note;
+    projectNameEl.textContent = state.name.trim() || defaultProjectName;
 
     // text on shirt (first word on line 1, the rest on line 2)
     const words = state.text.trim().split(/\s+/).filter(Boolean);
@@ -80,6 +84,7 @@
 
     // inputs
     if ($('#textInput').value !== state.text) $('#textInput').value = state.text;
+    if ($('#designName').value !== state.name) $('#designName').value = state.name;
     $('#fontSelect').value = state.font;
     $('#fillHex').textContent = state.fill.toUpperCase();
     $('#sizeRange').value = state.size; $('#sizeVal').textContent = state.size + ' pt';
@@ -175,6 +180,11 @@
     state.text = e.target.value.toUpperCase(); render();
     clearTimeout(typingTimer); typingTimer = setTimeout(commit, 500);
   });
+  let nameTimer;
+  $('#designName').addEventListener('input', e => {
+    state.name = e.target.value; render();
+    clearTimeout(nameTimer); nameTimer = setTimeout(commit, 500);
+  });
   $('#fontSelect').addEventListener('change', e => { state.font = e.target.value; commit(); });
   $('#fills').addEventListener('click', e => {
     const b = e.target.closest('.fill'); if (!b) return; state.fill = b.dataset.hex; commit();
@@ -245,6 +255,7 @@
         body: JSON.stringify({
           text: state.text, font: state.font, fill: state.fill, size: state.size, arch: state.arch,
           style: state.style, color: state.colorName, method: state.method,
+          name: state.name,
         }),
       });
       if (!res.ok) throw new Error();
@@ -263,6 +274,8 @@
     if (!d) return;
 
     // 'color' disimpan sebagai nama warna, jadi cari swatch-nya untuk mendapat hex
+    state.text = d.text ?? '';
+    state.name = d.name ?? '';
     const sw = $$('#baseColors .swatch').find(b => b.dataset.name === d.color);
     if (sw) { state.color = sw.dataset.hex; state.colorName = sw.dataset.name; }
     if ($(`[data-style="${d.style}"]`)) state.style = d.style;
@@ -293,6 +306,6 @@
   document.fonts.ready.then(() => { moveThumb($('#viewTabs')); render(); });
   render(); moveThumb($('#viewTabs'));
   $('#previewBtn').addEventListener('click', async () => {
-    if (await saveDraft()) window.location.href = window.STUDIO.previewUrl;
+    if (await saveDraft()) window.location.href = window.STUDIO.previewUrl;  
   });
 })();

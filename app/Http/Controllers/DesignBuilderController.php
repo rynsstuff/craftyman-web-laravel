@@ -23,6 +23,7 @@ class DesignBuilderController extends Controller
             'style'  => ['required', 'string', 'max:30'],
             'color'  => ['required', 'string', 'max:50'],
             'method' => ['required', 'string', 'max:20'],
+            'name' => ['nullable', 'string', 'max:40'],
         ]);
 
         session(['design_draft' => $draft]);
