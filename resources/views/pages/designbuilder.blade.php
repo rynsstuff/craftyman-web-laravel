@@ -86,6 +86,71 @@
             <span class="text-xs font-bold uppercase tracking-wide text-gray-500">4. Artwork</span>
             <span class="text-xs font-semibold text-brand-dark">SVG / PNG</span>
         </div>
+        <!-- Artwork Placement Controls -->
+        <div class="mt-6 rounded-xl bg-surface p-4">
+
+            <div class="text-xs font-bold uppercase tracking-wide text-gray-500">
+                Artwork Placement
+            </div>
+
+            <p class="mt-1 text-xs text-gray-500">
+                Adjust your uploaded artwork inside the print area.
+            </p>
+
+            <!-- Horizontal Position -->
+            <div class="mt-4 flex items-center justify-between text-sm">
+                <label for="artXRange" class="text-navy">
+                    Horizontal Position
+                </label>
+                <span id="artXVal" class="font-semibold text-brand-dark">0</span>
+            </div>
+
+            <input
+                type="range"
+                id="artXRange"
+                min="-60"
+                max="60"
+                value="0"
+                class="mt-2 w-full accent-brand"
+            >
+
+            <!-- Vertical Position -->
+            <div class="mt-4 flex items-center justify-between text-sm">
+                <label for="artYRange" class="text-navy">
+                    Vertical Position
+                </label>
+                <span id="artYVal" class="font-semibold text-brand-dark">0</span>
+            </div>
+
+            <input
+                type="range"
+                id="artYRange"
+                min="-60"
+                max="60"
+                value="0"
+                class="mt-2 w-full accent-brand"
+            >
+
+            <!-- Scale -->
+            <div class="mt-4 flex items-center justify-between text-sm">
+                <label for="artScaleRange" class="text-navy">
+                    Scale
+                </label>
+                <span id="artScaleVal" class="font-semibold text-brand-dark">
+                    100%
+                </span>
+            </div>
+
+            <input
+                type="range"
+                id="artScaleRange"
+                min="25"
+                max="400"
+                value="100"
+                class="mt-2 w-full accent-brand"
+            >
+
+        </div>
         <label id="dropzone" class="mt-3 block cursor-pointer rounded-2xl border-2 border-dashed border-brand/50 p-5 text-center dragging:bg-brand/10">
             <input type="file" id="fileInput" accept=".svg,.png" hidden>
             <strong class="block text-navy">Drop file or browse</strong>
@@ -267,8 +332,8 @@
             </button>
             <p class="mt-4 text-xs text-gray-500">Next: Step 2 • 3D mockup &amp; placement check</p>
         </div>
-    </aside>   
-</div>         
+    </aside>
+</div>
     <div id="toast" role="status"
          class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-lg transition-opacity is-shown:opacity-100"></div>
 

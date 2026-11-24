@@ -25,6 +25,9 @@ class DesignDraft{
             'size'   => (int) ($draft['size'] ?? 42),
             'arch'   => (int) ($draft['arch'] ?? 14),
             'name' => trim($draft['name'] ?? ''),
+            'artX'     => (int) ($draft['artX'] ?? 0),
+            'artY'     => (int) ($draft['artY'] ?? 0),
+            'artScale' => (int) ($draft['artScale'] ?? 100),
         ];
     }
 

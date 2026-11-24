@@ -8,9 +8,16 @@
     style: 'classic', color: '#ffffff', colorName: 'Optic White', method: 'Screen',
     text: 'COASTAL RUN CLUB', font: 'Syne', fill: '#0F1B33', size: 42, arch: 14, emblem: true,
     name: '',
+    artX: 0,
+    artY: 0,
+    artScale: 100,
   };
   const ui = { zoom: 100, view: 'front', grid: false, textVisible: true, shownPrice: 183200 };
-  const SNAP = ['style', 'color', 'colorName', 'method', 'text', 'font', 'fill', 'size', 'arch', 'emblem', 'name'];
+  const SNAP = [
+    'style', 'color', 'colorName', 'method',
+    'text', 'font', 'fill', 'size', 'arch',
+    'emblem', 'artX', 'artY', 'artScale', 'name'
+  ];
   const past = [], future = [];
   let current = JSON.stringify(pick(state));
 
@@ -52,7 +59,7 @@
     })(t0);
   }
 
-  
+
 
   /* ---------- render ---------- */
   function render() {
@@ -82,6 +89,17 @@
     $('#emblemLayer').classList.toggle('hidden', !state.emblem);
     $('#textLayer').classList.toggle('hidden', !ui.textVisible);
 
+    // Position and scale uploaded artwork
+    const artImage = $('#artImage');
+
+    artImage.setAttribute(
+      'transform',
+      `translate(${state.artX} ${state.artY})
+       translate(200 131)
+       scale(${state.artScale / 100})
+       translate(-200 -131)`
+    );
+
     // inputs
     if ($('#textInput').value !== state.text) $('#textInput').value = state.text;
     if ($('#designName').value !== state.name) $('#designName').value = state.name;
@@ -89,7 +107,24 @@
     $('#fillHex').textContent = state.fill.toUpperCase();
     $('#sizeRange').value = state.size; $('#sizeVal').textContent = state.size + ' pt';
     $('#archRange').value = state.arch; $('#archVal').textContent = state.arch + '°';
-    setRange($('#sizeRange')); setRange($('#archRange'));
+
+    setRange($('#sizeRange'));
+    setRange($('#archRange'));
+
+    // Artwork placement sliders
+    $('#artXRange').value = state.artX;
+    $('#artXVal').textContent = state.artX;
+
+    $('#artYRange').value = state.artY;
+    $('#artYVal').textContent = state.artY;
+
+    $('#artScaleRange').value = state.artScale;
+    $('#artScaleVal').textContent = state.artScale + '%';
+
+    setRange($('#artXRange'));
+    setRange($('#artYRange'));
+    setRange($('#artScaleRange'));
+
     $('#layerText').textContent = state.text || '(empty)';
     $('#layerCount').textContent = (ui.textVisible ? 1 : 0) + (state.emblem ? 1 : 0);
     $$('.eye')[0].classList.toggle('on', ui.textVisible);
@@ -189,10 +224,16 @@
   $('#fills').addEventListener('click', e => {
     const b = e.target.closest('.fill'); if (!b) return; state.fill = b.dataset.hex; commit();
   });
-  [['#sizeRange', 'size'], ['#archRange', 'arch']].forEach(([sel, key]) => {
-    $(sel).addEventListener('input', e => { state[key] = +e.target.value; render(); });
-    $(sel).addEventListener('change', commit);
-  });
+  [
+      ['#sizeRange', 'size'],
+      ['#archRange', 'arch'],
+      ['#artXRange', 'artX'],
+      ['#artYRange', 'artY'],
+      ['#artScaleRange', 'artScale']
+  ].forEach(([sel, key]) => {
+          $(sel).addEventListener('input', e => { state[key] = Number(e.target.value); render(); });
+          $(sel).addEventListener('change', commit);
+      });
 
   $$('.layer').forEach(row => {
     row.addEventListener('click', () => { $$('.layer').forEach(r => r.classList.toggle('active', r === row)); });
@@ -256,6 +297,9 @@
           text: state.text, font: state.font, fill: state.fill, size: state.size, arch: state.arch,
           style: state.style, color: state.colorName, method: state.method,
           name: state.name,
+          artX: state.artX,
+          artY: state.artY,
+          artScale: state.artScale,
         }),
       });
       if (!res.ok) throw new Error();
@@ -286,6 +330,9 @@
     state.fill = d.fill.toUpperCase();
     state.size = +d.size;
     state.arch = +d.arch;
+    state.artX = Number(d.artX ?? 0);
+    state.artY = Number(d.artY ?? 0);
+    state.artScale = Number(d.artScale ?? 100);
 
     current = JSON.stringify(pick(state));   // jadikan ini titik awal undo/redo
     ui.shownPrice = total();                 // supaya harga tidak beranimasi dari 11.45
@@ -306,6 +353,6 @@
   document.fonts.ready.then(() => { moveThumb($('#viewTabs')); render(); });
   render(); moveThumb($('#viewTabs'));
   $('#previewBtn').addEventListener('click', async () => {
-    if (await saveDraft()) window.location.href = window.STUDIO.previewUrl;  
+    if (await saveDraft()) window.location.href = window.STUDIO.previewUrl;
   });
 })();

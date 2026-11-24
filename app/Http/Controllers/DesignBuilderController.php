@@ -23,6 +23,9 @@ class DesignBuilderController extends Controller
             'style'  => ['required', 'string', 'max:30'],
             'color'  => ['required', 'string', 'max:50'],
             'method' => ['required', 'string', 'max:20'],
+            'artX'     => ['nullable', 'integer', 'between:-60,60'],
+            'artY'     => ['nullable', 'integer', 'between:-60,60'],
+            'artScale' => ['nullable', 'integer', 'between:25,400'],
             'name' => ['nullable', 'string', 'max:40'],
         ]);
 

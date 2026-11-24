@@ -40,7 +40,16 @@
                               d="M150 28 Q200 62 250 28 L332 62 L372 150 L316 172 L306 150 L306 372 L94 372 L94 150 L84 172 L28 150 L68 62 Z"/>
                         <path class="fill-slate-200" d="M150 28 Q200 66 250 28 Q200 12 150 28Z"/>
                         <path id="emblem" d="M168 130 q8 -9 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5aa58f" stroke-width="3.2" stroke-linecap="round"/>
-                        <image id="artImage" class="hidden" x="140" y="110" width="120" height="42" preserveAspectRatio="xMidYMid meet"/>
+<image
+    id="artImage"
+    class="hidden"
+    x="140"
+    y="110"
+    width="120"
+    height="42"
+    preserveAspectRatio="xMidYMid meet"
+    transform="translate({{ $design['artX'] }} {{ $design['artY'] }}) translate(200 131) scale({{ $design['artScale'] / 100 }}) translate(-200 -131)"
+/>
                         <text class="font-bold" text-anchor="middle" style="{{ $textStyle }}"><textPath href="#arc1" startOffset="50%">{{ $line1 }}</textPath></text>
                         <text class="font-bold" text-anchor="middle" style="{{ $textStyle }}"><textPath href="#arc2" startOffset="50%">{{ $line2 }}</textPath></text>
                         <text x="200" y="226" text-anchor="middle" class="fill-slate-500 text-[10px] tracking-[0.3em]">EST. 1994</text>
