@@ -2,17 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vendor;
 use App\Services\DesignDraft;
 use App\Services\PriceCalculator;
-use App\Support\DummyData;
 use Illuminate\View\View;
-use Illuminate\Http\Request;
 
 class PriceComparisonController extends Controller
 {
-    public function index(PriceCalculator $calculator, DesignDraft $draft): View{
+    public function index(PriceCalculator $calculator, DesignDraft $draft): View
+    {
         $spec = $draft->spec();
-        $vendors = $calculator->withPrices(DummyData::vendors(), $spec['quantity']);
+
+        $rows = Vendor::query()
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Vendor $vendor) => $vendor->toCardArray())
+            ->all();
+
+        $vendors = $calculator->withPrices($rows, $spec['quantity']);
 
         return view('pages.price', [
             'spec' => $spec,
