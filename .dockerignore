@@ -5,3 +5,8 @@ node_modules
 vendor
 public/build
 public/hot
+craftyman_db
+storage/logs/*.log
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
